@@ -3,14 +3,12 @@ services:
     image: ghcr.io/umami-software/umami:postgresql-latest
     container_name: umami
     restart: unless-stopped
-    environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${DB_HOST}:${DB_PORT}/${POSTGRES_DB}
-      DATABASE_TYPE: ${DATABASE_TYPE}
-      APP_SECRET: ${APP_SECRET}
+    ports:
+      - "127.0.0.1:3000:3000"  # Localhost only - optional for local testing
+    env_file: .env
     networks:
       - internal
 
 networks:
   internal:
-    # Docker Compose expects the network to already exist - won't create or delete it after docker compose up/down
     external: true
